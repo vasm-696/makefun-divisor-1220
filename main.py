@@ -1,7 +1,7 @@
 import os
 from math import gcd, isqrt
 
-# Small primes by trial division, for stripping smooth factors cheaply.
+# Primes below 1000, for stripping smooth factors by trial division.
 SMALL = []
 for _i in range(2, 1000):
     if all(_i % _p for _p in SMALL if _p * _p <= _i):
@@ -12,8 +12,7 @@ BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
 
 def is_prime(n):
-    # Callers only pass numbers coprime to every small prime, so the
-    # Miller-Rabin rounds below are the whole test.
+    # Callers pass only numbers coprime to every small prime.
     if n < 2:
         return False
     d = n - 1
