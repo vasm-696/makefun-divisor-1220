@@ -16,5 +16,6 @@ Brent's Pollard rho with batched gcds, restarting on the next polynomial
 constant whenever a cycle closes without a factor. Sigma is the product
 of (p^(e+1) - 1) / (p - 1) over the prime exponents, in exact integers.
 
-Run: `python3 main.py` reads the single `/input/<id>.in` file (N, then N
-integers) and writes one divisor sum per line to `/output/<id>.out`.
+Run: `python3 main.py` reads the single `<id>.in` file (N, then N
+integers) from `$MAKEFUN_INPUT_DIR` or `/input`, and writes one divisor
+sum per line to `<id>.out` in `$MAKEFUN_OUTPUT_DIR` or `/output`.

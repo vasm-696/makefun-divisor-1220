@@ -105,9 +105,11 @@ def sigma(x):
 
 
 def main():
-    names = [name for name in os.listdir("/input") if name.endswith(".in")]
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    names = [name for name in os.listdir(in_dir) if name.endswith(".in")]
     name = names[0]
-    with open("/input/" + name, "rb") as handle:
+    with open(os.path.join(in_dir, name), "rb") as handle:
         numbers = list(map(int, handle.read().split()))
     count = numbers[0]
     cache = {}
@@ -116,8 +118,8 @@ def main():
         if x not in cache:
             cache[x] = str(sigma(x))
         answers.append(cache[x])
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/" + name[:-3] + ".out", "w") as handle:
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, name[:-3] + ".out"), "w") as handle:
         handle.write("\n".join(answers) + "\n")
 
 
